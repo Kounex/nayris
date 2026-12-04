@@ -7,4 +7,4 @@ import { ConvertService } from './convert.service';
   controllers: [ConvertController],
   providers: [ConvertService],
 })
-export class ConvertModule { }
+export class ConvertModule {}

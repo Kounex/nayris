@@ -7,12 +7,14 @@ import { FetchService } from './fetch.service';
 export class FetchController {
   constructor(private fetchService: FetchService) {}
 
-  @Get('/https://www.youtube.com/:videoFragment')
+  // The colon in "https:" is escaped: path-to-regexp 8 (Express 5, NestJS 11+)
+  // reads an unescaped ":" as the start of a parameter name and refuses to boot.
+  @Get('/https\\://www.youtube.com/:videoFragment')
   public getByYoutubeFragment1(@Req() request: Request): Promise<YoutubeInfo> {
     return this.fetchService.search(request.url.split('com/')[1]);
   }
 
-  @Get('/https://youtube.com/:videoFragment')
+  @Get('/https\\://youtube.com/:videoFragment')
   public getByYoutubeFragment2(@Req() request: Request): Promise<YoutubeInfo> {
     return this.fetchService.search(request.url.split('com/')[1]);
   }

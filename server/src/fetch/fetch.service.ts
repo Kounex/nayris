@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorHandler, ErrorType } from 'src/utils/error_handler';
+import { ErrorHandler, ErrorType } from '../utils/error_handler';
 import { YoutubeInfo } from './dtos/youtube-info.dto';
 
 import fetch from 'node-fetch';
@@ -48,7 +48,7 @@ export class FetchService {
       throw ErrorHandler.httpException(ErrorType.noResult);
     }
 
-    var rawImage = new Uint8Array();
+    let rawImage = new Uint8Array();
 
     try {
       if (metadata.thumbnail) {

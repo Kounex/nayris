@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorHandler, ErrorType } from 'src/utils/error_handler';
+import { ErrorHandler, ErrorType } from '../utils/error_handler';
 
 import {
   createReadStream,
@@ -15,7 +15,7 @@ import { join } from 'path';
 import { randomUUID } from 'crypto';
 import { SongData } from './dtos/song-data.dto';
 
-import * as ffmpeg from 'fluent-ffmpeg';
+import ffmpeg from 'fluent-ffmpeg';
 import YTDlpWrap from 'yt-dlp-wrap';
 
 @Injectable()
@@ -25,10 +25,10 @@ export class ConvertService {
     // 1. Try to use @ffmpeg-installer (Local Mac convenience)
     // 2. If that package is missing (Docker), fluent-ffmpeg falls back to system PATH
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const ffmpegInstaller = require('@ffmpeg-installer/ffmpeg');
       ffmpeg.setFfmpegPath(ffmpegInstaller.path);
-    } catch (e) {
+    } catch {
       // @ffmpeg-installer not found.
       // Do nothing; fluent-ffmpeg will look for 'ffmpeg' in the system PATH (Docker)
     }
@@ -143,11 +143,11 @@ export class ConvertService {
         .forEach((f) => {
           try {
             unlinkSync(join(dir, f));
-          } catch (e) {
+          } catch {
             /* ignore */
           }
         });
-    } catch (e) {
+    } catch {
       /* ignore */
     }
   }

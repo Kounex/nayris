@@ -4,8 +4,7 @@ import { SongData } from './dtos/song-data.dto';
 
 @Controller()
 export class ConvertController {
-
-  constructor(private convertService: ConvertService) { }
+  constructor(private convertService: ConvertService) {}
 
   @Post('/convert')
   public async convert(@Body() songData: SongData): Promise<StreamableFile> {

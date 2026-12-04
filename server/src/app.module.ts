@@ -7,4 +7,4 @@ import { FetchModule } from './fetch/fetch.module';
   controllers: [],
   providers: [],
 })
-export class AppModule { }
+export class AppModule {}

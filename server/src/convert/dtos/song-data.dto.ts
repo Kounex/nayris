@@ -1,4 +1,3 @@
-
 export class SongData {
   constructor(
     public artist: string,
@@ -7,5 +6,5 @@ export class SongData {
     public year: string,
     public coverRAW: number[],
     public youtubeLink: string,
-  ) { }
+  ) {}
 }
