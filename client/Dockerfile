@@ -1,5 +1,5 @@
 # ------ BUILDER ------
-FROM redhat/ubi8:8.10@sha256:44f19e308462e9152cb26d641fc0ce5bf6cbdab3cd101367aed67573eb2cf20e as builder
+FROM redhat/ubi8:8.10@sha256:27bbeae0316ffa318f3ec15ce24a199127d8d02bb208bb09f15f3fbba9bd6ed2 as builder
 
 ARG CUSTOM_SERVER_URL
 
